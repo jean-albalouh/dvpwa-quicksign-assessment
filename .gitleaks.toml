@@ -1,0 +1,24 @@
+# .gitleaks.toml
+[extend]
+# Hérite de la config built-in (toutes les règles standard)
+useDefault = true
+
+[[rules]]
+id = "django-secret-key"
+description = "Django SECRET_KEY hardcoded"
+regex = '''SECRET_KEY\s*=\s*['"]django-insecure-[^'"]+['"]'''
+tags = ["django", "secret"]
+
+[allowlist]
+description = "false positives connus"
+paths = [
+  '''\.venv/''',
+  '''security/reports/''',
+  '''tests/fixtures/''',
+]
+# Hash exact commits à ignorer
+commits = []
+# Regex secrets à autoriser (ex: dummy values docs)
+regexes = [
+  '''EXAMPLE_KEY_[0-9]+''',
+]
